@@ -1,12 +1,39 @@
 <%# layout = 'hosting' %>
 <% if(page.header){ %>
-        <header>
-            <h1><%=page.header.nome %></h1>
-            <h2><a><%= page.header.linkedin %></a></h2>
-            <h2><a><%= page.header.github %></a></h2>
-        </header>
-        <%}%>
+    <header>
+        <h1><%=page.header.nome %></h1>
+        <h2><a href="<%= page.header.linkedin %>"><%= page.header.linkedin %></a></h2>
+        <h2><a href="<%= page.header.github %>"><%= page.header.github %></a></h2>
+    </header>
+<% } %>
+
 <% if(page.blocks){ %>
-    <%for(const block of page.blocks){%>
-    <%}%>
-<%}%>
+    <% for(const block of page.blocks){ %>
+        <% if(block.type == 'modulo'){ %>
+            <hr>
+            <h1><%= block.titulo_mod %></h1>
+            
+            <% for(const item of block.items){ %>
+                <% if(item.type == 'educacao'){ %>
+                    <h3><%= item.titulo %> em <%= item.instituicao %></h3>
+                    <h3>Periodo: <%= item.periodo%></h3>
+                    <ul>
+                        <% for(const highlight of item.highlights){ %>
+                            <li><%= highlight.highlight %></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+                
+                <% if(item.type == 'trabalho'){ %>
+                    <h3><%= item.titulo %> em <%= item.empresa %></h3>
+                    <h3>Periodo: <%= item.periodo%></h3>
+                    <ul>
+                        <% for(const highlight of item.highlights){ %>
+                            <li><%= highlight.highlight %></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+            <% } %>
+        <% } %>
+    <% } %>
+<% } %>
