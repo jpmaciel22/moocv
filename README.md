@@ -1,7 +1,6 @@
-![logo](logo2.png)
-# 🐮 Moo SSG
+# 🐮 Moo CV 
 
-Um Static Site Generator minimalista, pensado em developer experience, construído com Node.js. Transforme simples arquivos YAML em sites completos com templates EJS.
+Um CV Generator minimalista, pensado em developer experience, construído com Node.js. Transforme simples arquivos YAML em currículos completos com templates EJS.
 
 ## Características
 
