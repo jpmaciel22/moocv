@@ -1,9 +1,10 @@
-template: landing_page
-title: 🐮
-theme: dark
+template: curriculo
+title: curriculo
+theme: light
 header:
-  - label: home
-    href: index.html
+  nome: São João
+  linkedin: https://www.linkedin.com/in/test/
+  github: https://github.com/jpmaciel22/moocv
 blocks:
   - type: banner
     images:

@@ -7,17 +7,19 @@ const serve = require('../server');
 program
   .command('render')
   .description('Renderiza todos os arquivos YAML da pasta content/')
-  .action(() => {
+  .action(async () => {
     const contentDir = path.resolve('content');
     const files = fs.readdirSync(contentDir);
 
-    files.forEach((file) => {
+    for (const file of files) {
       if (file.endsWith('.yaml') || file.endsWith('.yml')) {
         const fullPath = path.join(contentDir, file);
         console.log(`Renderizando ${file}...`);
-        ssg(fullPath);
+        await ssg(fullPath);
       }
-    });
+    }
+    
+    console.log('Todos os arquivos foram processados!');
   });
 
 program

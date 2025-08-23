@@ -2,8 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const YAML = require('yaml');
 const ejs = require('ejs');
+const puppeteer = require('puppeteer')
 
-function ssg(yamlPath) {
+async function ssg(yamlPath) {
   const configPath = path.join(process.cwd(), 'config.yaml');
   let globalConfig = {};
   if (fs.existsSync(configPath)) {
@@ -26,12 +27,12 @@ function ssg(yamlPath) {
     console.error(`Error in ${yamlPath}: The required 'template' field is missing.`);
     return;
   }
-  const templateName = data.template+'.ejs' || 'default.ejs'; 
+  const templateName = data.template + '.ejs' || 'default.ejs';
   const templatePath = path.join(process.cwd(), 'templates', templateName);
 
   if (!fs.existsSync(templatePath)) {
     console.error(`Error: Template file not found at ${templatePath}`);
-    return; 
+    return;
   }
   const template = fs.readFileSync(templatePath, 'utf8');
 
@@ -46,6 +47,11 @@ function ssg(yamlPath) {
 
   const layoutsDir = path.join(process.cwd(), 'layouts');
   const html = renderWithLayout(template, safeData, layoutsDir);
+  const outputPDFPath = path.join(outputDir, `${fileName}.pdf`);
+  await generatePDF(html, outputPDFPath);
+
+  console.log('PDF GERADO:', outputPDFPath)
+
 
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
@@ -55,6 +61,13 @@ function ssg(yamlPath) {
 }
 
 
+async function generatePDF(html, outputPath) {
+  const browser = await puppeteer.launch();
+  const page = await browser.newPage();
+  await page.setContent(html, { waitUntil: 'networkidle0' });
+  await page.pdf({ path: outputPath, format: 'A4' });
+  await browser.close();
+}
 
 function renderWithLayout(templateContent, data, layoutsDir) {
   const layoutRegex = /<%#*\s*layout\s*=\s*['"]([^'"]+)['"]\s*-?%>\n?/;
@@ -75,7 +88,7 @@ function renderWithLayout(templateContent, data, layoutsDir) {
   }
 
   const layoutPath = path.join(layoutsDir, layoutName + '.ejs');
-  
+
   try {
     const layoutContent = fs.readFileSync(layoutPath, 'utf8');
     const layoutData = { ...data, content: renderedContent };
